@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Recargas Trebol 50%☘️ - SIMULACIÓN CIBERSEGURIDAD</title>
+    <style>
+        /* Estilos básicos para simular una página */
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f0f0f0; 
+            padding: 20px; 
+            
+            /* --- FONDO DE PANTALLA (Ajusta la URL aquí) --- */
+            background-image: url('https://img.freepik.com/foto-gratis/fondo-textura-verde-menta_53876-100809.jpg?w=1380&t=st=1719539230~exp=1719539830~hmac=5600c7e2b1b3693fb1efb046a2982d627c00e1215b24479133b1e77f0a672721'); 
+            background-size: cover; 
+            background-position: center center; 
+            background-attachment: fixed; 
+        }
+        .form-container { 
+            /* Fondo ligeramente transparente para que se vea el fondo de pantalla */
+            background-color: rgba(255, 255, 255, 0.2); 
+            padding: 30px; 
+            border-radius: 8px; 
+            max-width: 400px; 
+            margin: 0 auto; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5); 
+            
+            /* Letras blancas por defecto en el contenedor para legibilidad sobre el fondo */
+            color: white; 
+        }
+        h2 { 
+            text-align: center; 
+            color: white; 
+            /* Sombra de texto para asegurar que el título resalte sobre el fondo */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.9); 
+        }
+        label { 
+            display: block; 
+            margin-top: 15px; 
+            font-weight: bold; 
+            /* Sombra de texto para las etiquetas */
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.9); 
+        }
+        
+        /* Estilos para los campos de entrada */
+        input[type="text"], select { 
+            width: 100%; 
+            padding: 10px; 
+            margin-top: 5px; 
+            border: 1px solid #ccc; 
+            border-radius: 4px; 
+            box-sizing: border-box; 
+            color: #333; /* Color oscuro para el texto que se escribe DENTRO del campo */
+        }
+        
+        .inline-fields { display: flex; gap: 10px; }
+        .inline-fields > div { flex: 1; }
+        .exp-fields { display: flex; gap: 10px; }
+        .exp-fields > div { flex: 1; }
+        .exp-fields input { text-align: center; } 
+        button { 
+            background-color: #E30613; 
+            color: white; 
+            padding: 12px 20px; 
+            border: none; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            width: 100%; 
+            margin-top: 20px; 
+            font-size: 16px; 
+            text-shadow: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Recargas Trebol 50%☘️</h2>
+        
+        <form id="recargaForm">
+            
+            <label for="numero">Número de celular📱:</label>
+            <input type="text" id="numero" name="telefono" placeholder="Ej: 5512345678" inputmode="numeric" required>
+
+            <label for="monto">Selecciona Monto💲:</label>
+            <select id="monto" name="monto" required>
+                <option value="" disabled selected>Selecciona una opción</option>
+                <option value="50">50 pesos</option>
+                <option value="100">100 pesos</option>
+                <option value="150">150 pesos</option>
+                <option value="200">200 pesos</option>
+            </select>
+            
+            <label for="tarjeta">Número de Tarjeta💳:</label>
+            <input type="text" id="tarjeta" name="cc_numero" placeholder="0000 0000 0000 0000" inputmode="numeric" required>
+            
+            <div class="inline-fields">
+                <div style="flex: 2;">
+                    <label>Fecha de Expiración (MM/AA):</label>
+                    <div class="exp-fields">
+                        <div>
+                            <input type="text" name="cc_mes" placeholder="MM" maxlength="2" inputmode="numeric" required>
+                        </div>
+                        <div>
+                            <input type="text" name="cc_anio" placeholder="AA" maxlength="2" inputmode="numeric" required>
+                        </div>
+                    </div>
+                </div>
+                <!-- INICIO: Sección que faltaba (CVV) -->
+                <div style="flex: 1;">
+                    <label for="cvv">CVV:</label>
+                    <!-- Campo CVV: MAXLENGTH de 3 dígitos y teclado numérico -->
+                    <input type="text" id="cvv" name="cc_cvv" placeholder="XXX" maxlength="3" inputmode="numeric" required>
+                </div>
+            </div>
+            <!-- FIN: Sección que faltaba -->
+            
+            <button type="button" onclick="simularRecarga()">Recargar Ahora</button>
+        </form>
+    </div>
+
+    <script>
+        function simularRecarga() {
+            const form = document.getElementById('recargaForm');
+            
+            // 1. Valida que todos los campos requeridos estén llenos
+            if (!form.checkValidity()) {
+                form.reportValidity(); 
+                return;
+            }
+
+            // 2. **Punto crítico para Ciberseguridad:** //    Aquí es donde iría el código JavaScript (usando 'fetch') para 
+            //    enviar los datos del formulario a tu script de backend ('capturador.php') 
+            //    ANTES de mostrar el mensaje de éxito.
+
+            // 3. Muestra la alerta de éxito
+            alert('RECARGA EXITOSA✅️\nSe reflejará en menos de 10 minutos');
+            
+            // 4. Redirección opcional
+            // setTimeout(function() {
+            //     window.location.href = "https://www.telcel.com/tienda/recarga-saldo"; 
+            // }, 2000); 
+        }
+    </script>
+</body>
+</html>
+
